@@ -1,0 +1,8 @@
+keys/
+dist/
+.test-profile*/
+test-output/
+.host-*
+.edge-*
+.write-test
+native/WallpaperSyncHost.exe
