@@ -2,6 +2,25 @@
 
 All notable changes to Wallpaper Sync for Edge are documented here.
 
+## [0.9.1] - 2027-01-01
+
+### Added
+
+- Experimental Bing search-page transparent theme, included in v0.9.1 with a known Bing International issue.
+- Bing page theme setting and content script.
+- Background fallback for re-injecting the Bing content script after navigation (not yet verified).
+
+### Changed
+
+- Added `scripting` and `tabs` permissions and a background service worker for the Bing page experiment.
+
+### Known Issues
+
+- Bing International (`ensearch=1`) background may not display; see [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+- The background fallback has not been verified in tests.
+- Edge native tab strip, address bar, and browser menus cannot be made transparent by an extension.
+- The Bing page top-right button collision with modules such as related searches has not received final visual confirmation.
+
 ## [0.1.0] - 2027-01-01
 
 ### Added

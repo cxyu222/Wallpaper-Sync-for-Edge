@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>新标签页</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body class="no-media">
+  <div id="media-stage" class="media-stage" aria-hidden="true"></div>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="topbar">
+      <div id="brand" class="brand" data-state="connecting" role="status" aria-live="polite">
+        <img class="brand-logo" src="icons/icon32.png" alt="">
+        <span class="brand-name">Wallpaper Sync</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text" class="status-text">正在连接本地伴侣</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="refresh-button" class="icon-button" type="button" aria-label="立即同步当前壁纸" title="立即同步">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 0-2.34 5.66"/>
+            <path d="M20 4v7h-7"/>
+          </svg>
+        </button>
+        <button id="settings-button" class="icon-button" type="button" aria-label="打开设置" title="设置" aria-haspopup="dialog" aria-controls="settings-drawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h9"/>
+            <circle cx="16" cy="7" r="2.2"/>
+            <path d="M20 17h-9"/>
+            <circle cx="8" cy="17" r="2.2"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="hero" class="hero">
+      <div class="clock-stack">
+        <div id="clock" class="clock" aria-hidden="true">--:--</div>
+        <div id="date" class="date"></div>
+      </div>
+
+      <form id="search-form" class="search" action="https://www.bing.com/search" method="get" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"/>
+          <path d="m16 16 4.2 4.2"/>
+        </svg>
+        <input id="search-input" class="search-input" name="q" type="search" autocomplete="off" placeholder="搜索网页" aria-label="搜索网页">
+        <button class="search-submit" type="submit" aria-label="搜索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/>
+            <path d="m13 6 6 6-6 6"/>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <section id="state-panel" class="state-panel" hidden>
+      <div class="state-card">
+        <div id="state-glyph" class="state-glyph" aria-hidden="true">!</div>
+        <div class="state-copy">
+          <p class="state-eyebrow">Wallpaper Sync</p>
+          <h1 id="state-title"></h1>
+          <p id="state-detail" class="state-detail"></p>
+          <div id="state-steps" class="state-steps" hidden>
+            <ol id="state-step-list"></ol>
+          </div>
+          <div class="state-actions">
+            <button id="state-retry" class="button primary" type="button">重试</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div id="source-pill" class="source-pill" hidden>
+        <span class="source-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="13" rx="2.5"/>
+            <path d="M8 21h8"/>
+            <path d="M12 17v4"/>
+          </svg>
+        </span>
+        <span id="source-title" class="source-title"></span>
+        <span id="source-kind" class="source-kind"></span>
+      </div>
+    </footer>
+  </main>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="settings-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-eyebrow">Wallpaper Sync</p>
+        <h2 id="settings-title">设置</h2>
+      </div>
+      <button id="settings-close" class="icon-button drawer-close" type="button" aria-label="关闭设置" title="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12"/>
+          <path d="M18 6 6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <section class="setting-section">
+        <h3>同步</h3>
+        <label class="setting-row">
+          <span class="setting-copy">
+            <span class="setting-name">自动同步</span>
+            <span class="setting-note">每 5 秒检查 Wallpaper Engine 当前壁纸</span>
+          </span>
+          <span class="switch">
+            <input id="setting-auto-sync" type="checkbox">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+      </section>
+
+      <section class="setting-section">
+        <h3>新标签页</h3>
+        <label class="setting-row">
+          <span class="setting-copy">
+            <span class="setting-name">显示时钟</span>
+            <span class="setting-note">在新标签页中央显示时间和日期</span>
+          </span>
+          <span class="switch">
+            <input id="setting-show-clock" type="checkbox">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="setting-row">
+          <span class="setting-copy">
+            <span class="setting-name">显示搜索框</span>
+            <span class="setting-note">使用 Bing 搜索网页</span>
+          </span>
+          <span class="switch">
+            <input id="setting-show-search" type="checkbox">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="setting-row">
+          <span class="setting-copy">
+            <span class="setting-name">自动播放视频壁纸</span>
+            <span class="setting-note">视频会静音循环播放；切换标签页时自动暂停</span>
+          </span>
+          <span class="switch">
+            <input id="setting-autoplay" type="checkbox">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+      </section>
+
+      <section class="setting-section">
+        <h3>Bing 页面</h3>
+        <label class="setting-row">
+          <span class="setting-copy">
+            <span class="setting-name">透明主题</span>
+            <span class="setting-note">在 Bing 页面显示当前壁纸，搜索结果和页面内菜单半透明</span>
+          </span>
+          <span class="switch">
+            <input id="setting-bing-theme" type="checkbox">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+      </section>
+
+      <section class="setting-section">
+        <h3>本地连接</h3>
+        <div class="connection-card">
+          <span id="drawer-status-dot" class="connection-dot" aria-hidden="true"></span>
+          <div class="connection-copy">
+            <div id="drawer-status-title" class="connection-title">正在连接</div>
+            <div id="drawer-status-detail" class="connection-detail">本地伴侣负责读取 Wallpaper Engine 的当前壁纸。</div>
+          </div>
+        </div>
+        <button id="drawer-reconnect" class="button secondary block" type="button">重新连接本地伴侣</button>
+      </section>
+
+      <p class="drawer-footnote">本地伴侣只监听 127.0.0.1，并且只提供当前壁纸文件。壁纸不会上传到网络。</p>
+    </div>
+  </aside>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

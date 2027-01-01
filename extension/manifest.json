@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Wallpaper Sync · 新标签页",
+  "short_name": "Wallpaper Sync",
+  "version": "0.9.1",
+  "description": "把 Wallpaper Engine 当前的图片、GIF 或视频壁纸同步到 Edge 新标签页，并应用到 Bing 搜索页。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAioIM09L4hx3cMp6k+0LzxDtfy447Su/TauBUBvBF/JHYhJyhSs9819T6eLqKe+Pm4mKCjXrWzwZUUI8A8tJtW7QM9zFSEGTTf6saVsR0OgufHg+jFNV6yYNXxYk8v7xpqzE9lKbWl1slC1VXxctYTJvS6tm5Z0IqRxTnIO44nf/XDYtW+M+pj4HtJaVe82ADi+xXSukQv+L6T4mNKxDdCnJh3mQPPBEiugB4RaCPDWwPqv+RrGWY2YbuzKzOrKbbSoXoPNTAjjA10vLnPjASakW8IrRHSRtu17G6QDHGudG4mLEGI160lIOG+Igm4Qn7J9Hhkoz0imEQSyFdVWAxuQIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "https://www.bing.com/*",
+    "https://cn.bing.com/*",
+    "https://bing.com/*"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bing.com/*",
+        "https://cn.bing.com/*",
+        "https://bing.com/*"
+      ],
+      "js": [
+        "bing.js"
+      ],
+      "css": [
+        "bing.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "newtab.html"
+      ],
+      "matches": [
+        "https://www.bing.com/*",
+        "https://cn.bing.com/*",
+        "https://bing.com/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' data: http://127.0.0.1:*; media-src http://127.0.0.1:*; connect-src 'self';"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

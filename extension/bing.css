@@ -1,0 +1,172 @@
+#we-sync-bing-frame {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  z-index: -1 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  background: #0b0e1c !important;
+}
+
+html.we-sync-bing {
+  --we-sync-glass: rgba(255, 255, 255, 0.69);
+  --we-sync-glass-strong: rgba(255, 255, 255, 0.83);
+  --we-sync-glass-soft: rgba(255, 255, 255, 0.48);
+  --we-sync-border: rgba(255, 255, 255, 0.48);
+  --we-sync-shadow: 0 16px 42px rgba(8, 18, 38, 0.15);
+  --we-sync-radius: 20px;
+  --we-sync-ink: #1b2430;
+  --we-sync-muted: rgba(47, 68, 96, 0.76);
+  background: transparent !important;
+  color-scheme: light;
+}
+
+html.we-sync-bing body {
+  min-height: 100vh;
+  background: transparent !important;
+  color: var(--we-sync-ink);
+}
+
+html.we-sync-bing #b_header {
+  position: relative !important;
+  z-index: 2147483000 !important;
+  background: rgba(255, 255, 255, 0.36) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.34) !important;
+  box-shadow: 0 10px 34px rgba(7, 16, 32, 0.10) !important;
+  backdrop-filter: blur(26px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(150%) !important;
+}
+
+html.we-sync-bing .b_searchboxForm {
+  background: var(--we-sync-glass-strong) !important;
+  border: 1px solid var(--we-sync-border) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 12px 34px rgba(8, 18, 38, 0.14) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+}
+
+html.we-sync-bing .b_searchboxForm input,
+html.we-sync-bing .b_searchboxForm .b_searchbox,
+html.we-sync-bing .b_searchboxForm .b_searchboxSubmit,
+html.we-sync-bing .b_searchboxForm #sb_go_par,
+html.we-sync-bing .b_searchboxForm .sb_icon {
+  background-color: transparent !important;
+}
+
+html.we-sync-bing .b_searchboxForm .b_searchbox {
+  color: #172130 !important;
+}
+
+html.we-sync-bing .b_scopebar,
+html.we-sync-bing .b_scopebar ul {
+  background: transparent !important;
+}
+
+html.we-sync-bing .b_scopebar li.b_active,
+html.we-sync-bing .b_scopebar li.b_active a {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-radius: 999px !important;
+}
+
+html.we-sync-bing #b_content,
+html.we-sync-bing main,
+html.we-sync-bing #b_results,
+html.we-sync-bing #b_context,
+html.we-sync-bing #b_dynRail {
+  background: transparent !important;
+}
+
+html.we-sync-bing #b_results > li.b_algo,
+html.we-sync-bing #b_results li.b_algo,
+html.we-sync-bing #b_results > li.b_ans,
+html.we-sync-bing #b_results > li.b_rs {
+  margin: 14px 0 !important;
+  padding: 18px 22px !important;
+  border: 1px solid var(--we-sync-border) !important;
+  border-radius: var(--we-sync-radius) !important;
+  background: var(--we-sync-glass) !important;
+  box-shadow: var(--we-sync-shadow) !important;
+  backdrop-filter: blur(22px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+}
+
+html.we-sync-bing .b_algo .b_attribution,
+html.we-sync-bing .b_algo .b_attribution cite,
+html.we-sync-bing .b_algo .tptt,
+html.we-sync-bing .b_algo .b_site_name {
+  background: transparent !important;
+  color: var(--we-sync-muted) !important;
+}
+
+html.we-sync-bing #b_tween,
+html.we-sync-bing .b_tween {
+  border: 1px solid var(--we-sync-border) !important;
+  border-radius: 16px !important;
+  background: var(--we-sync-glass-soft) !important;
+  box-shadow: 0 10px 28px rgba(8, 18, 38, 0.08) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+}
+
+html.we-sync-bing #b_context > li,
+html.we-sync-bing #b_dynRail > li {
+  border: 1px solid var(--we-sync-border) !important;
+  border-radius: var(--we-sync-radius) !important;
+  background: var(--we-sync-glass) !important;
+  box-shadow: var(--we-sync-shadow) !important;
+  backdrop-filter: blur(22px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+}
+
+html.we-sync-bing #b_footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.30) !important;
+  background: rgba(255, 255, 255, 0.32) !important;
+  backdrop-filter: blur(22px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+}
+
+html.we-sync-bing [role="menu"],
+html.we-sync-bing [role="listbox"],
+html.we-sync-bing [role="dialog"],
+html.we-sync-bing .b_flyout,
+html.we-sync-bing .b_menu,
+html.we-sync-bing .b_dropdown,
+html.we-sync-bing .b_autosuggest,
+html.we-sync-bing #sw_as,
+html.we-sync-bing .sa_sug_block {
+  border: 1px solid var(--we-sync-border) !important;
+  border-radius: 18px !important;
+  background: var(--we-sync-glass-strong) !important;
+  box-shadow: var(--we-sync-shadow) !important;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+}
+
+html.we-sync-bing #b_header [aria-haspopup],
+html.we-sync-bing #b_header [role="button"] {
+  border-radius: 12px !important;
+}
+
+/* The Bing account/settings flyout wraps its glass panel in #id_d with a
+   solid white background and a large box-shadow. Keep the outer wrapper
+   transparent so only the glass content panel is visible. */
+html.we-sync-bing #id_d {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Keep the Rewards and account buttons above the transparent flyout wrapper. */
+html.we-sync-bing #id_rh_w,
+html.we-sync-bing #id_l {
+  position: relative !important;
+  z-index: 1002 !important;
+}
